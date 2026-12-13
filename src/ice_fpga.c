@@ -67,7 +67,7 @@ int ice_fpga_start(const ice_fpga fpga)
     ice_hal_gpio_init(fpga.pin_creset);
     ice_hal_gpio_set_1(fpga.pin_creset);
 
-    return 0;
+    return ice_fpga_configured(fpga);
 }
 
 int ice_fpga_configured(const ice_fpga fpga)
@@ -75,10 +75,10 @@ int ice_fpga_configured(const ice_fpga fpga)
     // For sensing configuration status.
     ice_hal_gpio_init(fpga.pin_cdone);
 
-    /* Wait that the configuration is finished before interferring.
+    /* Wait that the configuration is finished before interfering.
      * This makes sure the SPI bus is not driven by both the FPGA
      * (reading from flash) and the RP2040 (configuring the flash).
-     * Note that if the flash is corrupted, this function will timeout!
+     * Note that if the flash is corrupted, this function will time out!
      */
     for (uint8_t timeout = 100; !ice_hal_gpio_get(fpga.pin_cdone); timeout--) {
         if (timeout == 0) {
