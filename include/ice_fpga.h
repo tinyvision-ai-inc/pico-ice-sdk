@@ -77,11 +77,10 @@ int ice_fpga_start(const ice_fpga fpga);
 int ice_fpga_stop(const ice_fpga fpga);
 
 /**
- * @brief Set the ICE_FPGA_CRESET_B_PIN to LOW which keeps the FPGA in reset
- *  mode.
+ * @brief Wait for the FPGA to assert CDONE after configuration.
  * @return 0 on success, negative on fail
  */
-int ice_fpga_stop(const ice_fpga fpga);
+int ice_fpga_configured(const ice_fpga fpga);
 
 /**
  * @brief deinit and free FPGA and associated resources

@@ -436,7 +436,7 @@ void tud_dfu_manifest_cb(uint8_t alt)
         ok = ice_cram_close();
         break;
     case DFU_ALT_FLASH:
-        ok = ice_fpga_start(FPGA_DATA);
+        ok = ice_fpga_start(FPGA_DATA) == 0;
         break;
     }
 
